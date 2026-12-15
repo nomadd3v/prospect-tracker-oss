@@ -79,3 +79,9 @@ supabase/bb/    schema, RLS policies, RPCs, storage bucket (with rollbacks)
 e2e/            Playwright specs with mocked backend
 scripts/        build and bundle-secret-scan helpers
 ```
+
+## Development history
+
+This public copy starts with a fresh history. The product was built in a private repository; this card is generated from that repository's git log (all branches) and GitHub's language stats on 2026-12-14.
+
+![Development history](docs/development-history.svg)
