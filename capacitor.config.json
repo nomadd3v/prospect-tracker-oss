@@ -1,0 +1,16 @@
+{
+  "appId": "agency.buildbridge.prospects",
+  "appName": "BB Prospects",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "Geolocation": {
+      "permissions": ["location", "coarseLocation"]
+    },
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

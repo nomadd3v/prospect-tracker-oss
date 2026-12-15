@@ -1,0 +1,25 @@
+node_modules
+dist/
+.env
+.env.local
+*.local
+.DS_Store
+test-results/
+playwright-report/
+*.apk
+supabase/.temp/
+scripts/output/
+.claude/
+.migration-backups/
+.tmp-screenshots/
+docs/p6-test-import.csv
+docs/p6-detach-test-import.csv
+docs/p6-real-verification.json
+docs/p6-speedy-gamboa-fallback.json
+# Local-only secrets directory — OAuth client JSONs, service-role keys,
+# anything that should never leave this machine
+.secrets/
+
+.vercel
+ARCH.md
+.env*

@@ -1,0 +1,231 @@
+/* ==========================================================================
+   Theme tokens. Three themes, selected by <html data-theme="dark|light|circuit">.
+   Components use ONLY the semantic Tailwind classes wired in tokens.css
+   (bg-surface, text-fg-muted, text-ok-fg, border-line ...), never raw hex or
+   palette classes. src/styles/themes.contrast.test.ts asserts WCAG AA on the
+   values below, so edit values here and run `npm test`.
+
+   Token families
+     surfaces  page < surface < raised / sunk < hover        (+ accent-soft = selected)
+     lines     line (decorative hairline) / line-strong (meaningful boundary, >=3:1)
+     text      fg-strong > fg > fg-2 > fg-muted > fg-subtle  (all >=4.5:1)
+     hues      accent, ok, warn, danger, info, hot, alt, each with
+               X (solid fill) / X-strong (hover fill) / X-fg (ink on surfaces)
+               / X-soft (tinted bg) / X-on (text on the solid fill)
+   ========================================================================== */
+
+/* ---------- Dark (default; equals the pre-theme look, lifted to AA) ---------- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --c-page: #0f1117;
+  --c-surface: #161b27;
+  --c-raised: #1e2535;
+  --c-sunk: #0d1117;
+  --c-hover: #263049;
+  --c-line: #1e2535;
+  --c-line-strong: #64728e;
+  --c-line-soft: #181e2c;
+
+  --c-fg-strong: #f8fafc;
+  --c-fg: #e2e8f0;
+  --c-fg-2: #cbd5e1;
+  --c-fg-muted: #a6b3c7;
+  --c-fg-subtle: #8c9ab0;
+
+  --c-accent: #2563eb;  --c-accent-strong: #1d4ed8;  --c-accent-fg: #60a5fa;  --c-accent-soft: #1a2744;  --c-accent-on: #ffffff;
+  --c-ok: #15803d;      --c-ok-strong: #166534;      --c-ok-fg: #4ade80;      --c-ok-soft: #122a21;      --c-ok-on: #ffffff;
+  --c-warn: #a16207;    --c-warn-strong: #854d0e;    --c-warn-fg: #facc15;    --c-warn-soft: #2e2815;    --c-warn-on: #ffffff;
+  --c-danger: #dc2626;  --c-danger-strong: #b91c1c;  --c-danger-fg: #fa8585;  --c-danger-soft: #2e181d;  --c-danger-on: #ffffff;
+  --c-info: #0e7490;    --c-info-strong: #155e75;    --c-info-fg: #7dd3fc;    --c-info-soft: #152937;    --c-info-on: #ffffff;
+  --c-hot: #c2410c;     --c-hot-strong: #9a3412;     --c-hot-fg: #fb923c;     --c-hot-soft: #301f17;     --c-hot-on: #ffffff;
+  --c-alt: #9333ea;     --c-alt-strong: #6b21a8;     --c-alt-fg: #c084fc;     --c-alt-soft: #241b36;     --c-alt-on: #ffffff;
+
+  --c-scrim: rgba(0, 0, 0, 0.6);
+  --c-chrome-bg: var(--c-page);
+}
+
+/* ---------- Light (rebuilt for AA) ---------- */
+[data-theme="light"] {
+  color-scheme: light;
+  --c-page: #f6f8fa;
+  --c-surface: #ffffff;
+  --c-raised: #edf1f5;
+  --c-sunk: #e8edf2;
+  --c-hover: #e1e8ee;
+  --c-line: #d5dde5;
+  --c-line-strong: #76869a;
+  --c-line-soft: #e6ebf0;
+
+  --c-fg-strong: #0b1220;
+  --c-fg: #1b2733;
+  --c-fg-2: #334155;
+  --c-fg-muted: #455468;
+  --c-fg-subtle: #526176;
+
+  --c-accent: #0071b5;  --c-accent-strong: #00538a;  --c-accent-fg: #00538a;  --c-accent-soft: #e3f0fa;  --c-accent-on: #ffffff;
+  --c-ok: #12805a;      --c-ok-strong: #0b6a49;      --c-ok-fg: #0e6a4a;      --c-ok-soft: #e4f5ee;      --c-ok-on: #ffffff;
+  --c-warn: #8a5a00;    --c-warn-strong: #6b4500;    --c-warn-fg: #7a5000;    --c-warn-soft: #fdf1dc;    --c-warn-on: #ffffff;
+  --c-danger: #b3261e;  --c-danger-strong: #8f1e18;  --c-danger-fg: #a8231b;  --c-danger-soft: #fce9e7;  --c-danger-on: #ffffff;
+  --c-info: #0b6a85;    --c-info-strong: #08546a;    --c-info-fg: #0b6a85;    --c-info-soft: #e1f2f7;    --c-info-on: #ffffff;
+  --c-hot: #b8530b;     --c-hot-strong: #93420a;     --c-hot-fg: #9a4509;     --c-hot-soft: #fdebdd;     --c-hot-on: #ffffff;
+  --c-alt: #6d3fb8;     --c-alt-strong: #572f99;     --c-alt-fg: #6d3fb8;     --c-alt-soft: #efe9fa;     --c-alt-on: #ffffff;
+
+  --c-scrim: rgba(15, 23, 42, 0.5);
+  --c-chrome-bg: var(--c-surface);
+}
+
+/* ---------- Circuit (VS Ledger "Flight Line") ---------- */
+[data-theme="circuit"] {
+  color-scheme: light;
+  /* Flight Line tokens */
+  --fl-blue: #0071B5;        --fl-blue-deep: #00538A;
+  --fl-navy: #062A4A;        --fl-navy-deep: #041D33;
+  --fl-sky: #00A5E5;         --fl-cyan: #1FC4F4;
+  --fl-orange: #F47920;      --fl-orange-ink: #B5540F;   --fl-gold: #F99F1B;
+  --fl-cream-tag: #FFD9A0;
+  --fl-page: #F4F6F7;        --fl-surface: #FFFFFF;      --fl-surface-subtle: #F8FAFB;
+  --fl-surface-sunk: #EEF2F5; --fl-surface-pressed: #EEF5F9; --fl-surface-invert: var(--fl-navy);
+  --fl-ink: #14212B;         --fl-ink-2: #344653;        --fl-muted: #5F6F7A;   --fl-faint: #8A99A3;
+  --fl-on-invert: #E8F2FA;   --fl-on-invert-muted: #9FB8CC;
+  --fl-line: #D7E0E5;        --fl-line-strong: #AEBDC6;  --fl-line-soft: #E8EDEF;
+  --fl-line-invert: rgba(255,255,255,.12);
+  --fl-blue-soft: #E6F2FA;   --fl-blue-soft-line: #B8DCEB;
+  --fl-ok: #12805A;          --fl-ok-field: #E4F5EE;
+  --fl-warn: #8A5A00;        --fl-warn-field: #FDF1DC;
+  --fl-danger: #B3261E;      --fl-danger-field: #FCE9E7;
+  --fl-info: var(--fl-blue); --fl-info-field: var(--fl-blue-soft);
+  --fl-ok-on-invert: #43D9A3; --fl-warn-on-invert: #F5C451; --fl-danger-on-invert: #FF7A6E;
+  --fl-s1: #0071B5; --fl-s2: #F47920; --fl-s3: #00A5E5; --fl-s4: #F99F1B; --fl-s5: #00538A; --fl-s6: #667783;
+  --fl-grid: #E3EAEF;
+  --fl-font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --fl-font-brand: var(--font-wordmark), "Archivo Black", "Archivo", "Arial Black", Impact, "Helvetica Neue", Arial, sans-serif;
+  --fl-font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --fl-fs-9: 9px; --fl-fs-10: 10px; --fl-fs-11: 11px; --fl-fs-12: 12px; --fl-fs-13: 13px;
+  --fl-fs-17: 17px; --fl-fs-25: 25px; --fl-fs-27: 27px; --fl-fs-33: 33px;
+  --fl-lh-tight: 1.15; --fl-lh-body: 1.4;
+  --fl-tracking-label: .08em; --fl-tracking-kicker: .16em; --fl-tracking-number: -.025em;
+  --fl-sp-1: 4px; --fl-sp-2: 8px; --fl-sp-3: 12px; --fl-sp-4: 16px; --fl-sp-5: 20px; --fl-sp-6: 24px; --fl-sp-8: 32px; --fl-sp-10: 40px;
+  --fl-rail-w: 240px; --fl-ticker-h: 40px; --fl-control-h: 32px; --fl-row-h: 38px;
+  --fl-radius-xs: 3px; --fl-radius-sm: 5px; --fl-radius-md: 8px; --fl-radius-chip: 10px; --fl-radius-pill: 999px;
+  --fl-shadow-inset: inset 0 1px 0 rgba(255,255,255,.72);
+  --fl-shadow-float: 0 12px 28px rgba(6,42,74,.14);
+  --fl-ring: 0 0 0 3px rgba(0,113,181,.28);
+  --fl-ring-action: 0 0 0 3px rgba(244,121,32,.35);
+  --fl-trace-white: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22360%22 viewBox=%220 0 360 360%22%3E%3Cg fill=%22none%22 stroke=%22rgba(255,255,255,0.24)%22 stroke-width=%221.75%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M28 56 H132 L176 100 H268%22/%3E%3Cpath d=%22M76 318 V232 L120 188 H236%22/%3E%3Cpath d=%22M304 268 H228 L188 308%22/%3E%3Cpath d=%22M44 132 V196%22/%3E%3Cpath d=%22M300 40 V96 L336 132%22/%3E%3Cpath d=%22M160 24 H220 L252 56%22/%3E%3Cpath d=%22M212 232 L256 188 H330%22/%3E%3Cpath d=%22M120 352 H180 L216 316%22/%3E%3Cpath d=%22M340 320 V236%22/%3E%3Cpath d=%22M20 260 H48 L80 292%22/%3E%3C/g%3E%3Cg fill=%22rgba(255,255,255,0.24)%22%3E%3Ccircle cx=%2228%22 cy=%2256%22 r=%223.6%22/%3E%3Ccircle cx=%22268%22 cy=%22100%22 r=%223.6%22/%3E%3Ccircle cx=%2276%22 cy=%22318%22 r=%223.6%22/%3E%3Ccircle cx=%22236%22 cy=%22188%22 r=%223.6%22/%3E%3Ccircle cx=%22304%22 cy=%22268%22 r=%223.6%22/%3E%3Ccircle cx=%22188%22 cy=%22308%22 r=%223.6%22/%3E%3Ccircle cx=%2244%22 cy=%22132%22 r=%223.6%22/%3E%3Ccircle cx=%2244%22 cy=%22196%22 r=%223.6%22/%3E%3Ccircle cx=%22300%22 cy=%2240%22 r=%223.6%22/%3E%3Ccircle cx=%22336%22 cy=%22132%22 r=%223.6%22/%3E%3Ccircle cx=%22160%22 cy=%2224%22 r=%223.6%22/%3E%3Ccircle cx=%22252%22 cy=%2256%22 r=%223.6%22/%3E%3Ccircle cx=%22212%22 cy=%22232%22 r=%223.6%22/%3E%3Ccircle cx=%22330%22 cy=%22188%22 r=%223.6%22/%3E%3Ccircle cx=%22120%22 cy=%22352%22 r=%223.6%22/%3E%3Ccircle cx=%22216%22 cy=%22316%22 r=%223.6%22/%3E%3Ccircle cx=%22340%22 cy=%22320%22 r=%223.6%22/%3E%3Ccircle cx=%22340%22 cy=%22236%22 r=%223.6%22/%3E%3Ccircle cx=%2220%22 cy=%22260%22 r=%223.6%22/%3E%3Ccircle cx=%2280%22 cy=%22292%22 r=%223.6%22/%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22rgba(255,255,255,0.24)%22 stroke-width=%221.75%22%3E%3Ccircle cx=%22132%22 cy=%2256%22 r=%224.6%22/%3E%3Ccircle cx=%22120%22 cy=%22188%22 r=%224.6%22/%3E%3Ccircle cx=%22228%22 cy=%22268%22 r=%224.6%22/%3E%3Ccircle cx=%22256%22 cy=%22188%22 r=%224.6%22/%3E%3C/g%3E%3C/svg%3E");
+  --fl-sheen: linear-gradient(24deg, rgba(0,0,0,.26) 1%, transparent 26%, rgba(255,255,255,.14) 50%, transparent 74%, rgba(0,0,0,.26) 99%);
+  --fl-node: 7px;
+  --fl-t-fast: 110ms; --fl-t-base: 190ms; --fl-ease: cubic-bezier(.2,.8,.2,1);
+
+  --c-page: var(--fl-page);
+  --c-surface: var(--fl-surface);
+  --c-raised: var(--fl-surface-sunk);
+  --c-sunk: var(--fl-surface-sunk);
+  --c-hover: var(--fl-grid);
+  --c-line: var(--fl-line);
+  --c-line-strong: #6f808b; /* fl-line-strong (#AEBDC6) is 2:1; darkened so meaningful borders reach 3:1 */
+  --c-line-soft: var(--fl-line-soft);
+
+  --c-fg-strong: var(--fl-ink);
+  --c-fg: var(--fl-ink);
+  --c-fg-2: var(--fl-ink-2);
+  --c-fg-muted: #455662;
+  --c-fg-subtle: #566672;
+
+  --c-accent: var(--fl-blue);  --c-accent-strong: var(--fl-blue-deep);  --c-accent-fg: var(--fl-blue-deep);  --c-accent-soft: var(--fl-blue-soft);  --c-accent-on: #ffffff;
+  --c-ok: var(--fl-ok);        --c-ok-strong: #0e6a4a;                  --c-ok-fg: #0e6a4a;                  --c-ok-soft: var(--fl-ok-field);       --c-ok-on: #ffffff;
+  --c-warn: var(--fl-gold);    --c-warn-strong: #e08a0a;                --c-warn-fg: var(--fl-warn);         --c-warn-soft: var(--fl-warn-field);   --c-warn-on: var(--fl-ink);
+  --c-danger: var(--fl-danger); --c-danger-strong: #8f1e18;             --c-danger-fg: var(--fl-danger);     --c-danger-soft: var(--fl-danger-field); --c-danger-on: #ffffff;
+  --c-info: var(--fl-blue);    --c-info-strong: var(--fl-blue-deep);    --c-info-fg: var(--fl-blue-deep);    --c-info-soft: var(--fl-info-field);   --c-info-on: #ffffff;
+  --c-hot: var(--fl-orange);   --c-hot-strong: #e0690f;                 --c-hot-fg: #a84b0c;    --c-hot-soft: #fdebdd;                 --c-hot-on: var(--fl-ink);
+  --c-alt: #3a4f7a;            --c-alt-strong: #2c3d60;                 --c-alt-fg: #3a4f7a;                 --c-alt-soft: #e9edf5;                 --c-alt-on: #ffffff;
+
+  --c-scrim: rgba(6, 42, 74, 0.55);
+  --c-chrome-bg: var(--fl-navy);
+}
+
+/* Circuit: radii. 5px controls, 8px cards; pills stay for status chips.
+   html[...] outranks the legacy :root --radius-lg in index.css. */
+html[data-theme="circuit"] {
+  --radius-md: 5px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
+}
+
+/* ---------- Circuit chrome: navy header / rail with sheen + trace tile ----------
+   Anything inside .chrome re-declares the tokens it uses on the inverted
+   (navy) ground, so the same semantic classes stay legible there. */
+[data-theme="circuit"] .chrome {
+  --c-surface: rgba(255, 255, 255, 0.07);
+  --c-raised: rgba(255, 255, 255, 0.1);
+  --c-hover: rgba(255, 255, 255, 0.14);
+  --c-line: var(--fl-line-invert);
+  --c-line-strong: rgba(255, 255, 255, 0.45);
+  --c-fg-strong: #ffffff;
+  --c-fg: var(--fl-on-invert);
+  --c-fg-2: var(--fl-on-invert);
+  --c-fg-muted: var(--fl-on-invert-muted);
+  --c-fg-subtle: var(--fl-on-invert-muted);
+  --c-accent-fg: #8fd3f7;
+  --c-accent-soft: rgba(0, 165, 229, 0.28);
+  --c-ok-fg: var(--fl-ok-on-invert);        --c-ok-soft: rgba(67, 217, 163, 0.18);
+  --c-warn-fg: var(--fl-warn-on-invert);    --c-warn-soft: rgba(245, 196, 81, 0.18);
+  --c-danger-fg: #ffa59b;  --c-danger-soft: rgba(255, 122, 110, 0.16);
+  --c-info-fg: #8fd3f7;                     --c-info-soft: rgba(0, 165, 229, 0.28);
+  --c-hot-fg: #ffb27a;                      --c-hot-soft: rgba(244, 121, 32, 0.25);
+  --c-alt-fg: #c3cffa;                      --c-alt-soft: rgba(160, 175, 235, 0.22);
+  color: var(--fl-on-invert);
+  background: var(--fl-sheen), var(--fl-navy);
+  border-color: var(--fl-line-invert);
+}
+/* circuit-trace tile at half strength (as in Flight Line's rail) so it never fights the labels */
+[data-theme="circuit"] .chrome::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--fl-trace-white);
+  background-size: 360px 360px;
+  background-position: -40px 10px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+[data-theme="circuit"] .chrome > * { position: relative; }
+/* components layer: Tailwind's fixed / absolute utilities (drawer) still win over this */
+@layer components {
+  [data-theme="circuit"] .chrome { position: relative; }
+}
+/* orange lead-in rule */
+[data-theme="circuit"] .chrome::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  bottom: 0;
+  width: 44px;
+  height: 3px;
+  background: var(--fl-orange);
+  pointer-events: none;
+}
+/* in the desk rail the lead-in sits under the brand block */
+[data-theme="circuit"] .chrome[data-chrome="rail"]::after { top: 64px; bottom: auto; }
+/* active nav entry: blue fill + orange pad */
+[data-theme="circuit"] .chrome [data-active="true"] {
+  background: var(--fl-blue);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+[data-theme="circuit"] .chrome [data-nav="rail"][data-active="true"] { box-shadow: inset 3px 0 0 var(--fl-orange); }
+[data-theme="circuit"] .chrome [data-nav="tab"][data-active="true"]  { box-shadow: inset 0 3px 0 var(--fl-orange); }
+
+/* ---------- Aliases for the feedback engine's inline styles ---------- */
+:root,
+[data-theme="dark"],
+[data-theme="light"],
+[data-theme="circuit"] {
+  --color-bg: var(--c-page);
+  --color-surface-raised: var(--c-raised);
+  --color-border: var(--c-line);
+  --color-border-hover: var(--c-line-strong);
+  --color-text-primary: var(--c-fg);
+  --color-text-muted: var(--c-fg-muted);
+}

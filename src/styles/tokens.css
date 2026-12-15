@@ -1,0 +1,54 @@
+/* Wires the --c-* theme tokens (themes.css) into Tailwind utilities.
+   `inline` keeps utilities as var(--c-*) so .chrome re-scoping works and
+   opacity modifiers (/20) compile to color-mix. */
+@theme inline {
+  --color-page: var(--c-page);
+  --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
+  --color-sunk: var(--c-sunk);
+  --color-hover: var(--c-hover);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-line-soft: var(--c-line-soft);
+  --color-fg-strong: var(--c-fg-strong);
+  --color-fg: var(--c-fg);
+  --color-fg-2: var(--c-fg-2);
+  --color-fg-muted: var(--c-fg-muted);
+  --color-fg-subtle: var(--c-fg-subtle);
+  --color-scrim: var(--c-scrim);
+  --color-accent: var(--c-accent);
+  --color-accent-strong: var(--c-accent-strong);
+  --color-accent-fg: var(--c-accent-fg);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-accent-on: var(--c-accent-on);
+  --color-ok: var(--c-ok);
+  --color-ok-strong: var(--c-ok-strong);
+  --color-ok-fg: var(--c-ok-fg);
+  --color-ok-soft: var(--c-ok-soft);
+  --color-ok-on: var(--c-ok-on);
+  --color-warn: var(--c-warn);
+  --color-warn-strong: var(--c-warn-strong);
+  --color-warn-fg: var(--c-warn-fg);
+  --color-warn-soft: var(--c-warn-soft);
+  --color-warn-on: var(--c-warn-on);
+  --color-danger: var(--c-danger);
+  --color-danger-strong: var(--c-danger-strong);
+  --color-danger-fg: var(--c-danger-fg);
+  --color-danger-soft: var(--c-danger-soft);
+  --color-danger-on: var(--c-danger-on);
+  --color-info: var(--c-info);
+  --color-info-strong: var(--c-info-strong);
+  --color-info-fg: var(--c-info-fg);
+  --color-info-soft: var(--c-info-soft);
+  --color-info-on: var(--c-info-on);
+  --color-hot: var(--c-hot);
+  --color-hot-strong: var(--c-hot-strong);
+  --color-hot-fg: var(--c-hot-fg);
+  --color-hot-soft: var(--c-hot-soft);
+  --color-hot-on: var(--c-hot-on);
+  --color-alt: var(--c-alt);
+  --color-alt-strong: var(--c-alt-strong);
+  --color-alt-fg: var(--c-alt-fg);
+  --color-alt-soft: var(--c-alt-soft);
+  --color-alt-on: var(--c-alt-on);
+}
