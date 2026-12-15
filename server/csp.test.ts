@@ -38,7 +38,7 @@ describe("vercel.json Content-Security-Policy", () => {
     const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
     expect(inline.length).toBeGreaterThan(0);
     for (const body of inline) {
-      const hash = createHash("sha256").update(body).digest("base64");
+      const hash = createHash("sha256").update(body ?? "").digest("base64");
       expect(directive("script-src")).toContain(`'sha256-${hash}'`);
     }
   });
