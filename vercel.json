@@ -63,6 +63,10 @@
       "source": "/(.*)",
       "headers": [
         {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-4ZU+8z908X3Kdk93J49KUdcpeBcWhdUGbHTq9b9XhTg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.basemaps.cartocdn.com https://*.supabase.co; font-src 'self' data:; connect-src 'self' https://prospects.example.com https://*.supabase.co wss://*.supabase.co https://nominatim.openstreetmap.org https://photon.komoot.io; media-src 'self' blob: https://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        },
+        {
           "key": "X-Content-Type-Options",
           "value": "nosniff"
         },

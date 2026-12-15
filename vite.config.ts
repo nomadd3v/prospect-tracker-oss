@@ -3,6 +3,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { readFileSync } from 'node:fs'
 
 // Build-time surface selection : VITE_SURFACE=desk
 // picks the desk registry; everything else (including CAPACITOR_BUILD and the
@@ -13,7 +14,14 @@ const SURFACE = process.env.VITE_SURFACE === 'desk' ? 'desk' : 'field'
 // standalone `build:desk` leave base at '/' unchanged.
 const DESK_PATH_BUILD = SURFACE === 'desk' && !!process.env.DESK_PATH_BUILD
 
+// `vite preview` serves the built app with the same response headers vercel.json applies in
+// production (CSP included), so the Playwright run exercises the real policy.
+const vercelHeaders = (JSON.parse(readFileSync('vercel.json', 'utf8')).headers as { source: string; headers: { key: string; value: string }[] }[])
+  .find((h) => h.source === '/(.*)')?.headers ?? []
+const previewHeaders = Object.fromEntries(vercelHeaders.map((h) => [h.key, h.value]))
+
 export default defineConfig({
+  preview: { headers: previewHeaders },
   // Desk deploys to a Vercel project root — base '/', or '/desk/' when sharing
   // the field deployment. Field web is served from the root of bb-prospects.vercel.app; the APK stays relative.
   base: process.env.CAPACITOR_BUILD ? './' : SURFACE === 'desk' ? (DESK_PATH_BUILD ? '/desk/' : '/') : '/',
