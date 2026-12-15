@@ -1,5 +1,7 @@
 # Prospect Tracker
 
+[![CI](https://github.com/nomadd3v/prospect-tracker-oss/actions/workflows/ci.yml/badge.svg)](https://github.com/nomadd3v/prospect-tracker-oss/actions/workflows/ci.yml)
+
 A field CRM and canvassing tool for a one-person sales operation: plan a day's route of walk-in
 visits, log each visit by typing or by voice memo, and move leads through a pipeline
 (visited, fixes given, interested, quoted, won).
@@ -22,6 +24,15 @@ visits, log each visit by typing or by voice memo, and move leads through a pipe
   token-level gate (`server/sqlGate.ts`) and a read-only database role check it before it runs.
 - **Offline first.** Writes queue on the device and sync per row to Supabase.
 - Two surfaces from one codebase: a phone-first field app and a desktop desk view.
+
+## Screenshots
+
+Captured from a local production build with a mocked backend and synthetic data
+(`e2e/bb/screenshots.spec.ts`; regenerate with `npm run test:e2e`).
+
+| Leads | Lead detail | Canvass |
+| --- | --- | --- |
+| ![Leads](docs/screenshots/leads.png) | ![Lead detail](docs/screenshots/lead-detail.png) | ![Canvass](docs/screenshots/canvass.png) |
 
 ## Stack
 
@@ -46,13 +57,23 @@ npm run build                  # production build + bundle secret scan
 Database: apply `supabase/bb/001..004` (each has a `.rollback.sql`) to a fresh Supabase project.
 The app needs a signed-in user linked to a row in `bb_prospect.reps`.
 
-The Playwright suite (`npm run test:e2e`) mocks Supabase and needs a built app served locally;
-it is not part of the default test run.
+The Playwright suite (`npm run test:e2e`) mocks Supabase and serves the built app with
+`vite preview`; it is not part of the default test run. Build first with placeholder
+`VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` values, and set `OFFLINE=1` to skip the tests
+that call a live deployment (CI does both).
+
+## Security notes
+
+- A Content-Security-Policy is set in `vercel.json` (and served by `vite preview` from the same
+  file, so the e2e run fails on any violation). `server/csp.test.ts` keeps the policy and the
+  allowed API origin in sync. Scripts are limited to same-origin files plus one hashed inline script; styles allow `'unsafe-inline'`.
+- The API's per-caller rate limit is in memory, so it is per serverless instance, not global.
+  Treat it as a speed bump; put a shared limiter in front for real abuse protection.
 
 ## Layout
 
 ```
-src/            app (components in crm/, state in store/, logic in lib/, hooks/, surfaces/)
+src/            app (components in crm/; the Database tab is split into Database*Panel files, state in store/, logic in lib/, hooks/, surfaces/)
 api/, server/   serverless endpoints and their pure, unit-tested helpers
 supabase/bb/    schema, RLS policies, RPCs, storage bucket (with rollbacks)
 e2e/            Playwright specs with mocked backend
